@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdnanMart – Fresh Groceries Delivered Fast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #1a8cff;
+  --primary-dark: #0070e0;
+  --primary-light: #e8f4ff;
+  --primary-mid: #b3d9ff;
+  --accent: #ff6b2b;
+  --accent-light: #fff1ec;
+  --success: #16a34a;
+  --success-light: #dcfce7;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --bg: #f0f6ff;
+  --surface: #ffffff;
+  --surface-2: #f8fbff;
+  --border: rgba(26,140,255,0.12);
+  --border-strong: rgba(26,140,255,0.25);
+  --text: #0d1b2e;
+  --text-2: #4a6080;
+  --text-3: #8aa4bf;
+  --shadow-sm: 0 2px 8px rgba(26,140,255,0.08);
+  --shadow-md: 0 4px 20px rgba(26,140,255,0.12);
+  --shadow-lg: 0 8px 40px rgba(26,140,255,0.16);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --spring: cubic-bezier(0.34,1.56,0.64,1);
+  --ease-out: cubic-bezier(0.22,1,0.36,1);
+  --nav-h: 68px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:50;transition:box-shadow 0.3s ease}
+nav.scrolled{box-shadow:var(--shadow-md)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;height:100%;display:flex;align-items:center;gap:1.5rem}
+.nav-logo{font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--primary-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.nav-logo span{color:var(--accent);-webkit-text-fill-color:var(--accent)}
+.nav-search{flex:1;max-width:480px;position:relative}
+.nav-search input{width:100%;padding:0.6rem 1rem 0.6rem 2.75rem;border:1.5px solid var(--border-strong);border-radius:999px;font-family:inherit;font-size:0.875rem;background:var(--surface);color:var(--text);transition:border-color 0.2s,box-shadow 0.2s;outline:none}
+.nav-search input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,140,255,0.15)}
+.nav-search svg{position:absolute;left:0.875rem;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--text-3)}
+.nav-links{display:flex;align-items:center;gap:0.25rem;margin-left:auto}
+.nav-link{padding:0.5rem 0.875rem;border-radius:999px;font-size:0.875rem;font-weight:500;color:var(--text-2);text-decoration:none;transition:all 0.2s;white-space:nowrap}
+.nav-link:hover{background:var(--primary-light);color:var(--primary)}
+.nav-btn{padding:0.5rem 1.25rem;border-radius:999px;font-size:0.875rem;font-weight:600;cursor:pointer;border:none;transition:all 0.3s var(--spring);font-family:inherit}
+.nav-btn-outline{background:transparent;border:1.5px solid var(--border-strong);color:var(--text-2)}
+.nav-btn-outline:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-light)}
+.nav-btn-fill{background:var(--primary);color:#fff;margin-left:0.25rem}
+.nav-btn-fill:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(26,140,255,0.3)}
+.cart-btn{position:relative;background:var(--primary-light);border:1.5px solid var(--primary-mid);color:var(--primary);padding:0.5rem 1rem;border-radius:999px;font-size:0.875rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:0.5rem;transition:all 0.3s var(--spring);font-family:inherit;margin-left:0.5rem}
+.cart-btn:hover{background:var(--primary);color:#fff;transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.cart-count{background:var(--accent);color:#fff;border-radius:999px;padding:1px 6px;font-size:11px;font-weight:700;min-width:20px;text-align:center;transition:transform 0.3s var(--spring)}
+.cart-count.bump{animation:cartBump 0.4s var(--spring)}
+@keyframes cartBump{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+.hamburger{display:none;background:none;border:1.5px solid var(--border-strong);border-radius:var(--radius-sm);padding:0.4rem;cursor:pointer;flex-direction:column;gap:4px;width:38px;height:38px;justify-content:center;align-items:center}
+.hamburger span{display:block;width:18px;height:2px;background:var(--text-2);border-radius:2px;transition:all 0.3s}
+
+/* ── MOBILE MENU ── */
+.mobile-menu{position:fixed;top:var(--nav-h);left:0;right:0;background:#fff;border-bottom:1px solid var(--border);z-index:49;transform:translateY(-100%);opacity:0;transition:all 0.35s var(--ease-out);pointer-events:none;padding:1rem 1.5rem}
+.mobile-menu.open{transform:translateY(0);opacity:1;pointer-events:all}
+.mobile-menu .nav-search{max-width:100%;margin-bottom:1rem}
+.mobile-menu-links{display:flex;flex-direction:column;gap:0.25rem}
+.mobile-menu-links a{padding:0.75rem 1rem;border-radius:var(--radius-sm);color:var(--text-2);text-decoration:none;font-weight:500;transition:all 0.2s}
+.mobile-menu-links a:hover{background:var(--primary-light);color:var(--primary)}
+.mobile-menu-btns{display:flex;gap:0.75rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+
+/* ── HERO ── */
+.hero{min-height:calc(100vh - var(--nav-h));padding-top:var(--nav-h);background:linear-gradient(135deg,#e8f4ff 0%,#f0f9ff 40%,#f8fbff 100%);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero::before{content:'';position:absolute;top:-20%;right:-10%;width:60%;height:140%;background:radial-gradient(ellipse,rgba(26,140,255,0.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-10%;left:-5%;width:40%;height:80%;background:radial-gradient(ellipse,rgba(26,140,255,0.05) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1280px;margin:0 auto;padding:4rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(26,140,255,0.1);border:1px solid rgba(26,140,255,0.2);color:var(--primary);border-radius:999px;padding:0.375rem 1rem;font-size:0.8rem;font-weight:600;margin-bottom:1.5rem}
+.hero-badge::before{content:'';width:7px;height:7px;background:var(--primary);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+.hero h1{font-family:'Poppins',sans-serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:800;line-height:1.1;letter-spacing:-0.03em;color:var(--text);margin-bottom:1.25rem}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero p{font-size:1.1rem;color:var(--text-2);line-height:1.7;margin-bottom:2rem;max-width:480px}
+.hero-actions{display:flex;gap:0.875rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:0.5rem;background:var(--primary);color:#fff;padding:0.875rem 2rem;border-radius:999px;font-size:0.95rem;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:all 0.3s var(--spring)}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,140,255,0.35)}
+.btn-secondary{display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:var(--primary);padding:0.875rem 2rem;border-radius:999px;font-size:0.95rem;font-weight:700;text-decoration:none;border:2px solid var(--primary-mid);cursor:pointer;font-family:inherit;transition:all 0.3s var(--spring)}
+.btn-secondary:hover{background:var(--primary-light);border-color:var(--primary);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:800;color:var(--primary)}
+.stat-label{font-size:0.8rem;color:var(--text-3);margin-top:2px}
+.hero-visual{position:relative}
+.hero-slider{border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-lg);position:relative;aspect-ratio:1.1/1;background:linear-gradient(135deg,var(--primary) 0%,#0070e0 100%)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 0.6s var(--ease-out);display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;background-size:cover;background-position:center;background-repeat:no-repeat}
+.slide.active{opacity:1}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.2),rgba(0,0,0,0.6));z-index:1}
+.slide-content{color:#fff;position:relative;z-index:2}
+.slide-tag{display:inline-block;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:999px;padding:0.25rem 0.75rem;font-size:0.75rem;font-weight:600;margin-bottom:0.75rem}
+.slide h3{font-family:'Poppins',sans-serif;font-size:1.75rem;font-weight:800;margin-bottom:0.5rem;line-height:1.2}
+.slide p{font-size:0.9rem;opacity:0.85;margin-bottom:1.25rem}
+.slide-cta{display:inline-flex;align-items:center;gap:0.5rem;background:#fff;color:var(--primary);padding:0.6rem 1.25rem;border-radius:999px;font-size:0.85rem;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:all 0.2s}
+.slide-cta:hover{transform:scale(1.03)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-dots{position:absolute;bottom:1.25rem;left:50%;transform:translateX(-50%);display:flex;gap:0.5rem;z-index:2}
+.dot{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,0.4);border:none;cursor:pointer;transition:all 0.3s var(--spring);padding:0}
+.dot.active{background:#fff;width:24px}
+.hero-float-badge{position:absolute;background:#fff;border-radius:var(--radius-lg);padding:0.75rem 1rem;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:0.75rem;animation:float 5s ease-in-out infinite;z-index:10}
+.hero-float-badge-1{top:-1rem;left:-2rem;animation-delay:-1s}
+.hero-float-badge-2{bottom:2rem;right:-2rem;animation-delay:-2.5s}
+.fb-icon{width:36px;height:36px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.fb-text{display:flex;flex-direction:column}
+.fb-text strong{font-size:0.85rem;font-weight:700;color:var(--text)}
+.fb-text span{font-size:0.7rem;color:var(--text-3)}
+
+/* ── SHARED SECTION ── */
+.section{padding:5rem 1.5rem}
+.section-inner{max-width:1280px;margin:0 auto}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem}
+.section-title{font-family:'Poppins',sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:var(--text);line-height:1.2}
+.section-title span{color:var(--primary)}
+.section-subtitle{font-size:0.9rem;color:var(--text-2);margin-top:0.375rem}
+.view-all{font-size:0.875rem;font-weight:600;color:var(--primary);text-decoration:none;display:flex;align-items:center;gap:0.25rem;white-space:nowrap;transition:gap 0.2s}
+.view-all:hover{gap:0.5rem}
+
+/* ── PROMO BANNERS ── */
+.promo-section{background:var(--surface);padding:3rem 1.5rem}
+.promo-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem}
+.promo-card{border-radius:var(--radius-lg);padding:1.75rem;position:relative;overflow:hidden;cursor:pointer;transition:transform 0.3s var(--spring),box-shadow 0.3s}
+.promo-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.promo-card-1{background:linear-gradient(135deg,#1a8cff,#0051cc)}
+.promo-card-2{background:linear-gradient(135deg,#ff6b2b,#e8430b)}
+.promo-card-3{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.promo-card .promo-tag{background:rgba(255,255,255,0.2);color:#fff;border-radius:999px;padding:0.25rem 0.75rem;font-size:0.75rem;font-weight:600;display:inline-block;margin-bottom:0.75rem}
+.promo-card h3{font-family:'Poppins',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;margin-bottom:0.375rem}
+.promo-card p{font-size:0.85rem;color:rgba(255,255,255,0.8);margin-bottom:1rem}
+.promo-card .promo-btn{background:#fff;color:var(--primary);padding:0.5rem 1rem;border-radius:999px;font-size:0.8rem;font-weight:700;border:none;cursor:pointer;font-family:inherit;transition:all 0.2s}
+.promo-card-2 .promo-btn{color:var(--accent)}
+.promo-card-3 .promo-btn{color:#8b5cf6}
+.promo-card .promo-emoji{position:absolute;right:1.25rem;top:50%;transform:translateY(-50%);font-size:3.5rem;opacity:0.6;animation:float 5s ease-in-out infinite}
+
+/* ── CATEGORIES ── */
+.categories-section{padding:3rem 1.5rem;background:var(--bg)}
+.cats-inner{max-width:1280px;margin:0 auto}
+.cats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:1.5rem}
+.cat-card{background:var(--surface);border-radius:var(--radius-lg);padding:1.5rem 1rem;text-align:center;cursor:pointer;transition:all 0.3s var(--spring);border:1.5px solid var(--border);text-decoration:none}
+.cat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--primary);background:var(--primary-light)}
+.cat-card.active{background:var(--primary);border-color:var(--primary);box-shadow:0 4px 20px rgba(26,140,255,0.3)}
+.cat-card.active .cat-name{color:#fff}
+.cat-emoji{font-size:2.25rem;display:block;margin-bottom:0.625rem}
+.cat-name{font-size:0.8rem;font-weight:600;color:var(--text-2);transition:color 0.2s}
+.cat-count{font-size:0.7rem;color:var(--text-3);margin-top:2px}
+.cat-card:hover .cat-name{color:var(--primary)}
+
+/* ── PRODUCT CARDS ── */
+.products-section{padding:3rem 1.5rem;background:var(--surface)}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.prod-card{background:var(--surface-2);border-radius:var(--radius-lg);border:1.5px solid var(--border);overflow:hidden;transition:all 0.35s var(--spring);position:relative;cursor:pointer}
+.prod-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--primary-mid)}
+.prod-img{position:relative;background:linear-gradient(135deg,#f0f7ff,#e8f4ff);height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.prod-img .prod-emoji{font-size:5rem;transition:transform 0.4s var(--spring)}
+.prod-card:hover .prod-emoji{transform:scale(1.15) rotate(-5deg)}
+.prod-badge{position:absolute;top:0.75rem;left:0.75rem;background:var(--accent);color:#fff;border-radius:999px;padding:0.2rem 0.6rem;font-size:0.7rem;font-weight:700}
+.prod-badge.new{background:var(--success)}
+.prod-badge.popular{background:var(--warning);color:#fff}
+.prod-wishlist{position:absolute;top:0.75rem;right:0.75rem;width:32px;height:32px;border-radius:999px;background:rgba(255,255,255,0.9);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s var(--spring);font-size:0.875rem}
+.prod-wishlist:hover,.prod-wishlist.active{background:var(--danger);color:#fff;transform:scale(1.1)}
+.prod-quickview{position:absolute;bottom:-2.5rem;left:50%;transform:translateX(-50%);background:rgba(26,140,255,0.95);color:#fff;border:none;border-radius:999px;padding:0.4rem 1rem;font-size:0.75rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.3s var(--ease-out);white-space:nowrap}
+.prod-card:hover .prod-quickview{bottom:0.75rem}
+.prod-body{padding:1rem}
+.prod-title{font-size:0.875rem;font-weight:600;color:var(--text);margin-bottom:0.375rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-meta{display:flex;align-items:center;gap:0.375rem;margin-bottom:0.625rem}
+.stars{color:var(--warning);font-size:0.7rem;letter-spacing:1px}
+.rating-count{font-size:0.7rem;color:var(--text-3)}
+.prod-pricing{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.875rem}
+.prod-price{font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:800;color:var(--primary)}
+.prod-was{font-size:0.8rem;color:var(--text-3);text-decoration:line-through}
+.prod-discount{font-size:0.7rem;font-weight:700;color:var(--success)}
+.prod-add{width:100%;background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);padding:0.625rem;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all 0.3s var(--spring);display:flex;align-items:center;justify-content:center;gap:0.375rem}
+.prod-add:hover{background:var(--primary-dark);transform:scale(1.02)}
+.prod-add:active{transform:scale(0.98)}
+.prod-add.added{background:var(--success)}
+.qty-controls{display:flex;align-items:center;justify-content:space-between;background:var(--primary-light);border-radius:var(--radius-sm)}
+.qty-btn{background:none;border:none;color:var(--primary);width:36px;height:36px;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;border-radius:var(--radius-sm)}
+.qty-btn:hover{background:var(--primary);color:#fff}
+.qty-val{font-weight:700;color:var(--primary);min-width:24px;text-align:center}
+
+/* ── SPECIAL OFFERS ── */
+.offers-section{padding:4rem 1.5rem;background:linear-gradient(135deg,var(--primary) 0%,#0051cc 100%);position:relative;overflow:hidden}
+.offers-section::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.offers-inner{max-width:1280px;margin:0 auto;position:relative}
+.offers-inner .section-title{color:#fff}
+.offers-inner .section-subtitle{color:rgba(255,255,255,0.7)}
+.offers-inner .view-all{color:rgba(255,255,255,0.8)}
+.offers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.offer-card{background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);border-radius:var(--radius-lg);padding:1.25rem;transition:all 0.3s var(--spring)}
+.offer-card:hover{transform:translateY(-4px);background:rgba(255,255,255,0.18)}
+.offer-emoji{font-size:2.5rem;margin-bottom:0.75rem}
+.offer-card h4{font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:0.375rem}
+.offer-card p{font-size:0.8rem;color:rgba(255,255,255,0.75);margin-bottom:0.75rem}
+.offer-price{font-family:'Poppins',sans-serif;font-size:1.15rem;font-weight:800;color:#fff}
+.offer-was{font-size:0.75rem;color:rgba(255,255,255,0.6);text-decoration:line-through;margin-left:0.375rem}
+.offer-badge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:0.2rem 0.6rem;font-size:0.7rem;font-weight:700;margin-top:0.5rem}
+.countdown{display:flex;align-items:center;gap:0.5rem;margin-top:0.625rem}
+.countdown-box{background:rgba(0,0,0,0.2);border-radius:6px;padding:0.25rem 0.5rem;text-align:center}
+.countdown-num{font-family:'Poppins',sans-serif;font-size:1rem;font-weight:800;color:#fff;display:block}
+.countdown-label{font-size:0.6rem;color:rgba(255,255,255,0.6)}
+.countdown-sep{color:rgba(255,255,255,0.5);font-weight:700}
+
+/* ── CART SIDEBAR ── */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-sidebar{position:fixed;top:0;right:0;bottom:0;width:420px;background:#fff;z-index:201;transform:translateX(100%);transition:transform 0.4s var(--ease-out);display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
+.cart-sidebar.open{transform:translateX(0)}
+.cart-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-family:'Poppins',sans-serif;font-size:1.15rem;font-weight:800}
+.cart-close{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.25rem;transition:all 0.2s}
+.cart-close:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+.cart-items{flex:1;overflow-y:auto;padding:1rem 1.5rem}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--text-2)}
+.cart-empty .empty-icon{font-size:3.5rem;margin-bottom:1rem;opacity:0.5}
+.cart-item{display:flex;align-items:center;gap:1rem;padding:0.875rem 0;border-bottom:1px solid var(--border)}
+.cart-item-img{width:56px;height:56px;background:var(--primary-light);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.75rem;flex-shrink:0}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-size:0.875rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item-price{font-size:0.875rem;font-weight:700;color:var(--primary)}
+.cart-item-controls{display:flex;align-items:center;gap:0.5rem;margin-top:0.375rem}
+.ci-btn{width:26px;height:26px;border-radius:6px;border:1px solid var(--border-strong);background:#fff;color:var(--text-2);cursor:pointer;font-size:0.875rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.ci-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.ci-qty{font-size:0.875rem;font-weight:700;min-width:20px;text-align:center}
+.ci-remove{background:none;border:none;color:var(--text-3);cursor:pointer;font-size:0.8rem;padding:2px 4px;border-radius:4px;transition:all 0.2s;margin-left:auto}
+.ci-remove:hover{color:var(--danger);background:rgba(239,68,68,0.08)}
+.cart-footer{padding:1.25rem 1.5rem;border-top:1px solid var(--border)}
+.cart-summary{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1rem}
+.summary-row{display:flex;justify-content:space-between;font-size:0.875rem}
+.summary-row.total{font-weight:700;font-size:1rem;color:var(--text);padding-top:0.5rem;border-top:1px solid var(--border);margin-top:0.25rem}
+.summary-row span:last-child{color:var(--primary);font-weight:700}
+.checkout-btn{width:100%;background:var(--primary);color:#fff;border:none;border-radius:var(--radius-md);padding:0.875rem;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all 0.3s var(--spring)}
+.checkout-btn:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+
+/* ── MODAL/QUICKVIEW ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:300;opacity:0;pointer-events:none;transition:opacity 0.3s;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:var(--radius-xl);width:100%;max-width:680px;max-height:90vh;overflow-y:auto;transform:scale(0.9) translateY(16px);opacity:0;transition:all 0.35s var(--spring)}
+.modal-overlay.open .modal{transform:scale(1) translateY(0);opacity:1}
+.modal-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-header h3{font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:800}
+.modal-close{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.25rem;transition:all 0.2s}
+.modal-close:hover{background:var(--danger);color:#fff}
+.modal-body{padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.modal-img{background:linear-gradient(135deg,#f0f7ff,#e8f4ff);border-radius:var(--radius-lg);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:7rem}
+.modal-info h2{font-family:'Poppins',sans-serif;font-size:1.35rem;font-weight:800;margin-bottom:0.75rem}
+.modal-info .modal-price{font-family:'Poppins',sans-serif;font-size:1.75rem;font-weight:800;color:var(--primary)}
+.modal-info .modal-was{font-size:1rem;color:var(--text-3);text-decoration:line-through;margin-left:0.5rem}
+.modal-info p{font-size:0.875rem;color:var(--text-2);line-height:1.65;margin:0.75rem 0 1.25rem}
+.modal-add{width:100%;background:var(--primary);color:#fff;border:none;border-radius:var(--radius-md);padding:0.875rem;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all 0.3s var(--spring)}
+.modal-add:hover{background:var(--primary-dark)}
+
+/* ── CHECKOUT ── */
+#checkout-page{display:none;min-height:100vh;padding:calc(var(--nav-h) + 2rem) 1.5rem 4rem;background:var(--bg)}
+#checkout-page.visible{display:block}
+.checkout-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:2rem}
+.checkout-form-section{background:#fff;border-radius:var(--radius-xl);padding:2rem;border:1px solid var(--border)}
+.checkout-form-section h3{font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:1.5rem;color:var(--text)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.375rem;margin-bottom:1rem}
+.form-group label{font-size:0.8rem;font-weight:600;color:var(--text-2)}
+.form-group input,.form-group select,.form-group textarea{padding:0.7rem 1rem;border:1.5px solid var(--border-strong);border-radius:var(--radius-sm);font-family:inherit;font-size:0.875rem;color:var(--text);background:#fff;outline:none;transition:border-color 0.2s,box-shadow 0.2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,140,255,0.12)}
+.payment-options{display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;margin-bottom:1.5rem}
+.payment-opt{border:2px solid var(--border-strong);border-radius:var(--radius-md);padding:1rem;cursor:pointer;transition:all 0.2s;text-align:center}
+.payment-opt:hover{border-color:var(--primary)}
+.payment-opt.selected{border-color:var(--primary);background:var(--primary-light)}
+.payment-opt .pay-icon{font-size:1.5rem;margin-bottom:0.25rem}
+.payment-opt span{font-size:0.8rem;font-weight:600;color:var(--text-2)}
+.payment-opt.selected span{color:var(--primary)}
+.delivery-opts{display:flex;gap:0.875rem;margin-bottom:1.5rem}
+.delivery-opt{flex:1;border:2px solid var(--border-strong);border-radius:var(--radius-md);padding:1rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:0.75rem}
+.delivery-opt:hover{border-color:var(--primary)}
+.delivery-opt.selected{border-color:var(--primary);background:var(--primary-light)}
+.delivery-opt .d-icon{font-size:1.5rem}
+.delivery-opt .d-text strong{display:block;font-size:0.875rem;font-weight:700;color:var(--text)}
+.delivery-opt .d-text span{font-size:0.75rem;color:var(--text-2)}
+.checkout-order-summary{background:#fff;border-radius:var(--radius-xl);padding:1.5rem;border:1px solid var(--border);height:fit-content;position:sticky;top:calc(var(--nav-h) + 2rem)}
+.checkout-order-summary h3{font-family:'Poppins',sans-serif;font-size:1rem;font-weight:800;margin-bottom:1.25rem}
+.order-items{max-height:260px;overflow-y:auto;margin-bottom:1.25rem}
+.order-item{display:flex;align-items:center;gap:0.75rem;padding:0.625rem 0;border-bottom:1px solid var(--border)}
+.order-item-img{width:44px;height:44px;background:var(--primary-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.order-item-name{font-size:0.8rem;font-weight:600;flex:1}
+.order-item-qty{font-size:0.75rem;color:var(--text-3)}
+.order-item-price{font-size:0.875rem;font-weight:700;color:var(--primary)}
+.place-order-btn{width:100%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;border-radius:var(--radius-md);padding:1rem;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all 0.3s var(--spring);margin-top:1rem}
+.place-order-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,140,255,0.3)}
+
+/* ── ORDER CONFIRM ── */
+#order-confirm{display:none;min-height:100vh;padding:calc(var(--nav-h) + 4rem) 1.5rem;background:var(--bg);align-items:center;justify-content:center}
+#order-confirm.visible{display:flex}
+.confirm-card{background:#fff;border-radius:var(--radius-xl);padding:3rem;text-align:center;max-width:520px;box-shadow:var(--shadow-lg)}
+.confirm-icon{font-size:4rem;animation:bounce 0.6s var(--spring)}
+@keyframes bounce{0%{transform:scale(0.3)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.confirm-card h2{font-family:'Poppins',sans-serif;font-size:1.75rem;font-weight:800;color:var(--text);margin:1rem 0 0.5rem}
+.confirm-card p{color:var(--text-2);line-height:1.65;margin-bottom:1.5rem}
+.order-num{background:var(--primary-light);border:1px solid var(--primary-mid);color:var(--primary);border-radius:var(--radius-md);padding:0.75rem 1.5rem;font-size:0.875rem;font-weight:700;display:inline-block;margin-bottom:1.5rem}
+
+/* ── TOAST ── */
+.toast-container{position:fixed;bottom:2rem;right:2rem;z-index:500;display:flex;flex-direction:column;gap:0.75rem;align-items:flex-end}
+.toast{background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);padding:0.875rem 1.25rem;font-size:0.875rem;font-weight:600;display:flex;align-items:center;gap:0.75rem;box-shadow:var(--shadow-lg);transform:translateX(120%);transition:transform 0.4s var(--spring);max-width:320px}
+.toast.show{transform:translateX(0)}
+.toast.success{border-left:3px solid var(--success)}
+.toast.error{border-left:3px solid var(--danger)}
+.toast.info{border-left:3px solid var(--primary)}
+.toast-icon{font-size:1.1rem}
+
+/* ── RECENTLY VIEWED ── */
+.recent-section{padding:3rem 1.5rem;background:var(--bg)}
+.recent-scroll{display:flex;gap:1rem;overflow-x:auto;padding-bottom:0.75rem;scrollbar-width:thin;scrollbar-color:var(--primary-mid) transparent}
+
+/* ── FILTER BAR ── */
+.filter-bar{background:#fff;border-bottom:1px solid var(--border);padding:0.875rem 1.5rem;position:sticky;top:var(--nav-h);z-index:40}
+.filter-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.filter-label{font-size:0.8rem;font-weight:700;color:var(--text-2);white-space:nowrap}
+.filter-chips{display:flex;gap:0.5rem;flex-wrap:wrap;flex:1}
+.chip{padding:0.35rem 0.875rem;border-radius:999px;border:1.5px solid var(--border-strong);background:#fff;font-size:0.8rem;font-weight:600;color:var(--text-2);cursor:pointer;transition:all 0.2s;white-space:nowrap;font-family:inherit}
+.chip:hover,.chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.filter-select{padding:0.35rem 0.75rem;border:1.5px solid var(--border-strong);border-radius:999px;font-size:0.8rem;font-family:inherit;color:var(--text-2);background:#fff;cursor:pointer;outline:none;transition:border-color 0.2s}
+.filter-select:focus{border-color:var(--primary)}
+
+/* ── FOOTER ── */
+footer{background:var(--text);color:rgba(255,255,255,0.7);padding:4rem 1.5rem 2rem}
+.footer-inner{max-width:1280px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand p{font-size:0.875rem;line-height:1.7;margin:1rem 0 1.5rem;color:rgba(255,255,255,0.55)}
+.footer-newsletter{display:flex;gap:0.5rem}
+.footer-newsletter input{flex:1;padding:0.625rem 1rem;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-family:inherit;font-size:0.85rem;outline:none}
+.footer-newsletter input::placeholder{color:rgba(255,255,255,0.35)}
+.footer-newsletter input:focus{border-color:var(--primary)}
+.footer-newsletter button{background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);padding:0.625rem 1rem;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:inherit;transition:background 0.2s;white-space:nowrap}
+.footer-newsletter button:hover{background:var(--primary-dark)}
+.footer-col h4{font-size:0.875rem;font-weight:700;color:#fff;margin-bottom:1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.footer-col ul li a{font-size:0.85rem;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s}
+.footer-col ul li a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
+.footer-logo-text{font-family:'Poppins',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;display:block;margin-bottom:0.5rem}
+.social-links{display:flex;gap:0.75rem}
+.social-link{width:36px;height:36px;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.55);text-decoration:none;font-size:0.85rem;transition:all 0.2s}
+.social-link:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+.footer-bottom-right{display:flex;gap:1.5rem;font-size:0.8rem}
+.footer-bottom-right a{color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s}
+.footer-bottom-right a:hover{color:#fff}
+
+/* ── ADMIN PANEL ── */
+#admin-panel{display:none;min-height:100vh;padding:calc(var(--nav-h) + 2rem) 1.5rem 4rem;background:#f4f6f9}
+#admin-panel.visible{display:block}
+.admin-inner{max-width:1280px;margin:0 auto}
+.admin-title{font-family:'Poppins',sans-serif;font-size:1.75rem;font-weight:800;margin-bottom:2rem;color:var(--text)}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:2rem}
+.admin-stat{background:#fff;border-radius:var(--radius-lg);padding:1.5rem;border:1px solid var(--border);transition:transform 0.2s}
+.admin-stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.admin-stat .stat-icon{font-size:2rem;margin-bottom:0.75rem}
+.admin-stat .stat-val{font-family:'Poppins',sans-serif;font-size:1.75rem;font-weight:800;color:var(--primary)}
+.admin-stat .stat-lab{font-size:0.8rem;color:var(--text-2);margin-top:0.25rem}
+.admin-tabs{display:flex;gap:0.5rem;margin-bottom:1.5rem}
+.admin-tab{padding:0.6rem 1.25rem;border-radius:var(--radius-sm);border:1.5px solid var(--border-strong);background:#fff;font-size:0.875rem;font-weight:600;cursor:pointer;font-family:inherit;color:var(--text-2);transition:all 0.2s}
+.admin-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.admin-table-wrap{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--border);overflow:hidden}
+.admin-table{width:100%;border-collapse:collapse;font-size:0.875rem}
+.admin-table th{padding:0.875rem 1.25rem;text-align:left;font-size:0.75rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.admin-table td{padding:0.875rem 1.25rem;border-bottom:1px solid var(--border);color:var(--text-2)}
+.admin-table tr:last-child td{border-bottom:none}
+.admin-table tr:hover td{background:var(--primary-light)}
+.status-badge{padding:0.25rem 0.625rem;border-radius:999px;font-size:0.7rem;font-weight:700}
+.status-badge.completed{background:var(--success-light);color:var(--success)}
+.status-badge.pending{background:#fff8e1;color:#f59e0b}
+.status-badge.processing{background:var(--primary-light);color:var(--primary)}
+.admin-actions{display:flex;gap:0.5rem}
+.admin-action-btn{padding:0.3rem 0.75rem;border-radius:6px;font-size:0.75rem;font-weight:600;border:1px solid var(--border-strong);background:#fff;cursor:pointer;font-family:inherit;color:var(--text-2);transition:all 0.2s}
+.admin-action-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.admin-action-btn.del:hover{background:var(--danger);border-color:var(--danger)}
+.add-product-btn{background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);padding:0.6rem 1.25rem;font-size:0.875rem;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:0.375rem;transition:all 0.2s}
+.add-product-btn:hover{background:var(--primary-dark)}
+
+/* ── REVEAL ANIMATION ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s var(--ease-out),transform 0.6s var(--ease-out)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.08s}
+.reveal-delay-2{transition-delay:0.16s}
+.reveal-delay-3{transition-delay:0.24s}
+.reveal-delay-4{transition-delay:0.32s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .prod-grid{grid-template-columns:repeat(3,1fr)}
+  .offers-grid{grid-template-columns:repeat(2,1fr)}
+  .cats-grid{grid-template-columns:repeat(3,1fr)}
+  .promo-grid{grid-template-columns:1fr 1fr}
+  .promo-grid .promo-card:last-child{grid-column:span 2}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .checkout-inner{grid-template-columns:1fr}
+  .admin-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .nav-links,.nav-btn{display:none}
+  .hamburger{display:flex}
+  .hero-inner{grid-template-columns:1fr;padding:3rem 1rem;gap:2rem}
+  .hero h1{font-size:2.2rem}
+  .hero-visual{display:none}
+  .hero-stats{gap:1.25rem}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .cats-grid{grid-template-columns:repeat(3,1fr)}
+  .offers-grid{grid-template-columns:repeat(2,1fr)}
+  .promo-grid{grid-template-columns:1fr}
+  .promo-grid .promo-card:last-child{grid-column:auto}
+  .cart-sidebar{width:100%;max-width:100%}
+  .modal-body{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
+  .admin-stats{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .cats-grid{grid-template-columns:repeat(2,1fr)}
+  .offers-grid{grid-template-columns:1fr}
+  .section{padding:3rem 1rem}
+  .payment-options{grid-template-columns:1fr 1fr}
+  .hero-badge{font-size:0.75rem}
+}
+
+/* ── HOMEPAGE SHOW/HIDE ── */
+#main-content{display:block}
+#main-content.hidden{display:none}
+
+/* ── WISHLIST PAGE ── */
+#wishlist-page{display:none;min-height:100vh;padding:calc(var(--nav-h) + 2rem) 1.5rem 4rem;background:var(--bg)}
+#wishlist-page.visible{display:block}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="showPage('home')">Adnan<span>Mart</span></a>
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search groceries, snacks, drinks…" id="search-input" oninput="filterProducts(this.value)">
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" href="#" onclick="showPage('home')">Home</a>
+      <a class="nav-link" href="#" onclick="document.getElementById('categories-section').scrollIntoView({behavior:'smooth'})">Categories</a>
+      <a class="nav-link" href="#" onclick="showPage('wishlist')">Wishlist ❤️</a>
+      <a class="nav-link" href="#" onclick="showPage('admin')">Admin</a>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:0.875rem;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:#8aa4bf"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="Search products…" oninput="filterProducts(this.value)" style="width:100%;padding:0.6rem 1rem 0.6rem 2.75rem;border:1.5px solid var(--border-strong);border-radius:999px;font-family:inherit;font-size:0.875rem;outline:none">
+  </div>
+  <div class="mobile-menu-links">
+    <a href="#" onclick="toggleMobileMenu()">🏠 Home</a>
+    <a href="#" onclick="toggleMobileMenu()">📦 Categories</a>
+    <a href="#" onclick="showPage('wishlist');toggleMobileMenu()">❤️ Wishlist</a>
+    <a href="#" onclick="showPage('admin');toggleMobileMenu()">⚙️ Admin</a>
+  </div>
+  <div class="mobile-menu-btns">
+  </div>
+</div>
+
+<!-- MAIN CONTENT (HOMEPAGE) -->
+<div id="main-content">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">⚡ Free delivery on orders over Rs. 999</div>
+        <h1>Your Daily <em>Fresh</em> Groceries — Delivered Fast</h1>
+        <p>Shop from 1,200+ products across all categories. Get fresh groceries, snacks, drinks & more delivered to your doorstep in under 30 minutes.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('featured-section').scrollIntoView({behavior:'smooth'})">🛒 Shop Now</button>
+          <button class="btn-secondary" onclick="document.getElementById('categories-section').scrollIntoView({behavior:'smooth'})">Browse Categories →</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">1,200+</span><span class="stat-label">Products</span></div>
+          <div class="stat"><span class="stat-num">30 min</span><span class="stat-label">Avg Delivery</span></div>
+          <div class="stat"><span class="stat-num">47K+</span><span class="stat-label">Happy Customers</span></div>
+          <div class="stat"><span class="stat-num">4.8★</span><span class="stat-label">App Rating</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-slider" id="hero-slider">
+          <div class="slide active" style="background-image:url('https://static.wixstatic.com/media/8f1abd_80bf432a005041b59c2a7fa1960ce71e~mv2.jpeg/v1/fill/w_744,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/8f1abd_80bf432a005041b59c2a7fa1960ce71e~mv2.jpeg')">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <div class="slide-tag">🔥 Hot Deal</div>
+              <h3>Drinks & Beverages</h3>
+              <p>Pepsi, Coca-Cola, juices & more</p>
+              <button class="slide-cta" onclick="filterByCategory('Drinks')">Shop Drinks →</button>
+            </div>
+          </div>
+          <div class="slide" style="background-image:url('https://m.media-amazon.com/images/I/61FbbaqFnwL.jpg')">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <div class="slide-tag">⚡ Up to 40% Off</div>
+              <h3>Chips & Snacks</h3>
+              <p>Lays, Pringles & more</p>
+              <button class="slide-cta" onclick="filterByCategory('Chips')" style="color:#f59e0b">Shop Snacks →</button>
+            </div>
+          </div>
+          <div class="slide" style="background-image:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsuZfqhXMXBfPFiACmniEWrFtckrM2vaWb3Q&s')">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <div class="slide-tag">🎁 New Arrivals</div>
+              <h3>Chocolates & Sweets</h3>
+              <p>Dairy Milk, KitKat, Ferrero & more</p>
+              <button class="slide-cta" onclick="filterByCategory('Chocolates')" style="color:#8b5cf6">Shop Chocolates →</button>
+            </div>
+          </div>
+          <div class="slide" style="background-image:url('https://www.shutterstock.com/image-photo/colorful-bright-ice-cream-on-600w-2480989599.jpg')">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <div class="slide-tag">❄️ Summer Special</div>
+              <h3>Ice Cream</h3>
+              <p>Walls, Igloo, Omore & more</p>
+              <button class="slide-cta" onclick="filterByCategory('Ice Cream')" style="color:#16a34a">Shop Ice Cream →</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-dots" id="hero-dots"></div>
+        <div class="hero-float-badge hero-float-badge-2">
+          <div class="fb-icon" style="background:#dcfce7">🛡️</div>
+          <div class="fb-text"><strong>100% Fresh</strong><span>Quality guaranteed</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNERS -->
+  <div class="promo-section">
+    <div class="promo-grid">
+      <div class="promo-card promo-card-1 reveal">
+        <span class="promo-emoji">🥤</span>
+        <div class="promo-tag">Limited Time</div>
+        <h3>Buy 2 Get 1 Free</h3>
+        <p>On all soft drinks & juices</p>
+        <button class="promo-btn" onclick="filterByCategory('Drinks')">Grab Deal</button>
+      </div>
+      <div class="promo-card promo-card-2 reveal reveal-delay-1">
+        <span class="promo-emoji">🍟</span>
+        <div class="promo-tag">Weekend Special</div>
+        <h3>40% Off Snacks</h3>
+        <p>Lays, Pringles & more</p>
+        <button class="promo-btn" onclick="filterByCategory('Chips')">Shop Now</button>
+      </div>
+      <div class="promo-card promo-card-3 reveal reveal-delay-2">
+        <span class="promo-emoji">🍫</span>
+        <div class="promo-tag">New Arrivals</div>
+        <h3>Premium Chocolates</h3>
+        <p>Free delivery on chocolate orders</p>
+        <button class="promo-btn" onclick="filterByCategory('Chocolates')">Explore</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section" id="categories-section">
+    <div class="cats-inner">
+      <div class="section-header">
+        <div><div class="section-title">Shop by <span>Category</span></div><div class="section-subtitle">Browse our wide range of fresh products</div></div>
+        <a href="#" class="view-all">All Categories →</a>
+      </div>
+      <div class="cats-grid" id="cats-grid"></div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <span class="filter-label">Filter:</span>
+      <div class="filter-chips" id="filter-chips"></div>
+      <select class="filter-select" onchange="sortProducts(this.value)">
+        <option value="">Sort By</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="popular">Most Popular</option>
+        <option value="newest">Newest</option>
+        <option value="discount">Best Discount</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="products-section" id="featured-section">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div><div class="section-title">Featured <span>Products</span></div><div class="section-subtitle">Hand-picked deals just for you</div></div>
+        <a href="#" class="view-all">View All →</a>
+      </div>
+      <div class="prod-grid" id="products-grid"></div>
+    </div>
+  </section>
+
+  <!-- SPECIAL OFFERS (DEALS) -->
+  <section class="offers-section">
+    <div class="offers-inner">
+      <div class="section-header">
+        <div><div class="section-title">⚡ Flash <span style="color:#ffeb3b">Deals</span></div><div class="section-subtitle" style="color:rgba(255,255,255,0.65)">Hurry! Limited stock available</div></div>
+        <a href="#" class="view-all" style="color:rgba(255,255,255,0.8)">View All →</a>
+      </div>
+      <div id="countdown-timer" style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.75rem;color:rgba(255,255,255,0.75);font-size:0.875rem;font-weight:600">
+        ⏰ Deals end in: <span id="countdown-display"></span>
+      </div>
+      <div class="offers-grid" id="offers-grid"></div>
+    </div>
+  </section>
+
+  <!-- POPULAR PRODUCTS -->
+  <section class="products-section" style="background:var(--bg)">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div><div class="section-title">🔥 Popular <span>Right Now</span></div><div class="section-subtitle">Best sellers this week</div></div>
+        <a href="#" class="view-all">View All →</a>
+      </div>
+      <div class="prod-grid" id="popular-grid"></div>
+    </div>
+  </section>
+
+  <!-- RECENTLY VIEWED -->
+  <section class="recent-section" id="recent-section" style="display:none">
+    <div class="section-inner">
+      <div class="section-header">
+        <div><div class="section-title">Recently <span>Viewed</span></div></div>
+      </div>
+      <div class="recent-scroll" id="recent-grid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo-text">AdnanMart</span>
+          <p>Pakistan's favourite online supermarket. Fresh groceries, snacks & essentials delivered to your door in minutes.</p>
+          <div class="footer-newsletter">
+            <input type="email" placeholder="Your email address">
+            <button onclick="showToast('✅ Subscribed! Check your inbox.','success')">Subscribe</button>
+          </div>
+          <div class="social-links" style="margin-top:1.25rem">
+            <a href="#" class="social-link">f</a>
+            <a href="#" class="social-link">in</a>
+            <a href="#" class="social-link">tw</a>
+            <a href="#" class="social-link">ig</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">All Products</a></li>
+            <li><a href="#">Special Offers</a></li>
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Best Sellers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#" onclick="filterByCategory('Drinks')">Drinks</a></li>
+            <li><a href="#" onclick="filterByCategory('Chips')">Chips</a></li>
+            <li><a href="#" onclick="filterByCategory('Chocolates')">Chocolates</a></li>
+            <li><a href="#" onclick="filterByCategory('Biscuits')">Biscuits</a></li>
+            <li><a href="#" onclick="filterByCategory('Ice Cream')">Ice Cream</a></li>
+            <li><a href="#" onclick="filterByCategory('Snacks')">Snacks</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.35)"> 2026 AdnanMart. All rights reserved. Made with  in Pakistan.</p>
+        <div class="footer-bottom-right">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- CHECKOUT PAGE -->
+<div id="checkout-page">
+  <div class="checkout-inner">
+    <div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;margin-bottom:1.5rem">Checkout</h2>
+      <div class="checkout-form-section" style="margin-bottom:1.5rem">
+        <h3> Delivery Method</h3>
+        <div class="delivery-opts">
+          <div class="delivery-opt selected" id="dopt-delivery" onclick="selectDelivery('delivery')">
+            <div class="d-icon"> </div>
+            <div class="d-text"><strong>Home Delivery</strong><span>30-45 min · Rs. 99</span></div>
+          </div>
+          <div class="delivery-opt" id="dopt-pickup" onclick="selectDelivery('pickup')">
+            <div class="d-icon"> </div>
+            <div class="d-text"><strong>Self Pickup</strong><span>Ready in 15 min · Free</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="checkout-form-section" id="address-form" style="margin-bottom:1.5rem">
+        <h3> Delivery Address</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Ahmed"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Khan"></div>
+        </div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+92 300 0000000"></div>
+        <div class="form-group"><label>Full Address</label><input type="text" placeholder="House #, Street, Sector"></div>
+        <div class="form-row">
+          <div class="form-group"><label>City</label><input type="text" placeholder="Islamabad"></div>
+          <div class="form-group"><label>Area</label><input type="text" placeholder="F-6, G-10…"></div>
+        </div>
+        <div class="form-group"><label>Delivery Instructions (Optional)</label><input type="text" placeholder="e.g. Ring bell twice, leave at gate"></div>
+      </div>
+      <div class="checkout-form-section">
+        <h3> Payment Method</h3>
+        <div class="payment-options">
+          <div class="payment-opt selected" id="pay-cod" onclick="selectPayment('cod')">
+            <div class="pay-icon"> </div>
+            <div><span>Cash on Delivery</span></div>
+          </div>
+          <div class="payment-opt" id="pay-stripe" onclick="selectPayment('stripe')">
+            <div class="pay-icon"> </div>
+            <div><span>Credit / Debit Card</span></div>
+          </div>
+          <div class="payment-opt" id="pay-jazz" onclick="selectPayment('jazz')">
+            <div class="pay-icon"> </div>
+            <div><span>JazzCash</span></div>
+          </div>
+          <div class="payment-opt" id="pay-easy" onclick="selectPayment('easy')">
+            <div class="pay-icon"> </div>
+            <div><span>EasyPaisa</span></div>
+          </div>
+        </div>
+        <div id="card-fields" style="display:none">
+          <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM / YY"></div>
+            <div class="form-group"><label>CVV</label><input type="text" placeholder="123"></div>
+          </div>
+        </div>
+        <div id="mobile-field" style="display:none">
+          <div class="form-group"><label>Mobile Number</label><input type="tel" placeholder="+92 3XX XXXXXXX"></div>
+        </div>
+      </div>
+    </div>
+    <div class="checkout-order-summary">
+      <h3>Order Summary</h3>
+      <div class="order-items" id="order-items-list"></div>
+      <div class="cart-summary" id="checkout-summary-rows"></div>
+      <button class="place-order-btn" onclick="placeOrder()"> Place Order</button>
+      <button style="width:100%;background:transparent;border:1.5px solid var(--border-strong);border-radius:var(--radius-md);padding:0.75rem;font-size:0.875rem;font-weight:600;cursor:pointer;font-family:inherit;color:var(--text-2);margin-top:0.75rem;transition:all 0.2s" onclick="showPage('home')"> Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER CONFIRM -->
+<div id="order-confirm">
+  <div class="confirm-card">
+    <div class="confirm-icon"> </div>
+    <h2>Order Placed!</h2>
+    <p>Your order has been placed successfully. We'll deliver it to your doorstep within 30-45 minutes.</p>
+    <div class="order-num" id="order-num-display">Order #SM-2847</div>
+    <div style="display:flex;gap:0.75rem;justify-content:center">
+      <button class="btn-primary" onclick="showPage('home')"> Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST PAGE -->
+<div id="wishlist-page">
+  <div class="section-inner">
+    <h2 style="font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;margin-bottom:1.5rem"> My Wishlist</h2>
+    <div class="prod-grid" id="wishlist-grid"></div>
+    <div id="wishlist-empty" style="text-align:center;padding:4rem;color:var(--text-2);display:none">
+      <div style="font-size:3rem;margin-bottom:1rem"> </div>
+      <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">Your wishlist is empty</h3>
+      <p style="margin-bottom:1.5rem">Add products you love to your wishlist</p>
+      <button class="btn-primary" onclick="showPage('home')">Browse Products</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel">
+  <div class="admin-inner">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem">
+      <h2 class="admin-title" style="margin-bottom:0"> Admin Dashboard</h2>
+      <button onclick="showPage('home')" style="background:transparent;border:1.5px solid var(--border-strong);border-radius:var(--radius-sm);padding:0.6rem 1.25rem;font-size:0.875rem;font-weight:600;cursor:pointer;font-family:inherit;color:var(--text-2);transition:all 0.2s" onmouseover="this.style.background='var(--primary)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='var(--text-2)'"> Back to Store</button>
+    </div>
+    <div class="admin-stats">
+      <div class="admin-stat">
+        <div class="stat-icon"> </div>
+        <div class="stat-val" id="admin-products-count">24</div>
+        <div class="stat-lab">Total Products</div>
+      </div>
+      <div class="admin-stat">
+        <div class="stat-icon"> </div>
+        <div class="stat-val" id="admin-orders-count">142</div>
+        <div class="stat-lab">Total Orders</div>
+      </div>
+      <div class="admin-stat">
+        <div class="stat-icon"> </div>
+        <div class="stat-val">47,238</div>
+        <div class="stat-lab">Customers</div>
+      </div>
+      <div class="admin-stat">
+        <div class="stat-icon"> </div>
+        <div class="stat-val">Rs. 8.4L</div>
+        <div class="stat-lab">Revenue (Month)</div>
+      </div>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab(this,'products')">Products</button>
+      <button class="admin-tab" onclick="switchAdminTab(this,'orders')">Orders</button>
+      <button class="admin-tab" onclick="switchAdminTab(this,'categories')">Categories</button>
+    </div>
+    <div id="admin-products-tab">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:1rem">
+        <button class="add-product-btn" onclick="addAdminProduct()">+ Add Product</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="admin-products-table">
+          <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="admin-products-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="admin-orders-tab" style="display:none">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Order #</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead>
+          <tbody id="admin-orders-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="admin-categories-tab" style="display:none">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Category</th><th>Products</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="admin-categories-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3> Shopping Cart</h3>
+    <button class="cart-close" onclick="toggleCart()"> </button>
+  </div>
+  <div class="cart-items" id="cart-items-container"></div>
+  <div class="cart-footer">
+    <div class="cart-summary" id="cart-summary"></div>
+    <button class="checkout-btn" onclick="goToCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal-overlay" id="quickview-modal" onclick="closeModal(event)">
+  <div class="modal" id="quickview-content">
+    <div class="modal-header">
+      <h3 id="qv-title">Product Details</h3>
+      <button class="modal-close" onclick="document.getElementById('quickview-modal').classList.remove('open')"> </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-img" id="qv-img"></div>
+      <div class="modal-info">
+        <h2 id="qv-name"></h2>
+        <div style="display:flex;align-items:center;gap:0.375rem;margin-bottom:0.75rem">
+          <span id="qv-stars" style="color:var(--warning)"></span>
+          <span id="qv-reviews" style="font-size:0.8rem;color:var(--text-3)"></span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:0.5rem;margin-bottom:1rem">
+          <span class="modal-price" id="qv-price"></span>
+          <span class="modal-was" id="qv-was"></span>
+          <span style="background:var(--success-light);color:var(--success);border-radius:999px;padding:0.15rem 0.5rem;font-size:0.75rem;font-weight:700" id="qv-discount"></span>
+        </div>
+        <p id="qv-desc"></p>
+        <div style="display:flex;align-items:center;gap:0.625rem;margin-bottom:1.25rem">
+          <span style="font-size:0.8rem;font-weight:600;color:var(--text-2)">Category:</span>
+          <span id="qv-cat" style="background:var(--primary-light);color:var(--primary);border-radius:999px;padding:0.2rem 0.75rem;font-size:0.8rem;font-weight:600"></span>
+        </div>
+        <button class="modal-add" id="qv-add-btn" onclick="addFromModal()"> Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ── DATA ──
+const PRODUCTS = [
+  {id:1,name:"Pepsi 1.5L",cat:"Drinks",price:120,was:160,discount:25,rating:4.7,reviews:2841,emoji:"🥤",desc:"Refreshing Pepsi cola in a 1.5L bottle. Perfect for family gatherings and parties.",badge:"Hot",popular:true},
+  {id:2,name:"Coca-Cola 1.5L",cat:"Drinks",price:130,was:170,discount:24,rating:4.8,reviews:3120,emoji:"🍾",desc:"Classic Coca-Cola taste in a large 1.5L bottle. Ice-cold refreshment anytime.",badge:"Popular",popular:true},
+  {id:3,name:"7UP 1.5L",cat:"Drinks",price:115,was:145,discount:21,rating:4.5,reviews:1876,emoji:"💚",desc:"Crisp lemon-lime flavour. Caffeine-free and refreshing.",badge:null,popular:false},
+  {id:4,name:"Mango Juice 1L",cat:"Drinks",price:95,was:120,discount:21,rating:4.6,reviews:943,emoji:"🥭",desc:"100% natural mango juice. No artificial flavors or preservatives.",badge:"New",popular:false},
+  {id:5,name:"Lays Classic 100g",cat:"Chips",price:75,was:100,discount:25,rating:4.8,reviews:5102,emoji:"🍟",desc:"America's favourite crisps. Light, crunchy and perfectly salted.",badge:"Hot",popular:true},
+  {id:6,name:"Pringles Original",cat:"Chips",price:350,was:450,discount:22,rating:4.7,reviews:2341,emoji:"🥫",desc:"Once you pop, you can't stop! Classic original flavour Pringles.",badge:"Popular",popular:true},
+  {id:7,name:"Doritos Nacho",cat:"Chips",price:180,was:220,discount:18,rating:4.6,reviews:1674,emoji:"🌽",desc:"Bold nacho cheese flavour triangular corn chips. Intensely cheesy.",badge:null,popular:false},
+  {id:8,name:"Kurkure Masala",cat:"Chips",price:40,was:50,discount:20,rating:4.5,reviews:3892,emoji:"🔶",desc:"Crunchy, spicy and tangy. Pakistan's favourite snack.",badge:"Hot",popular:true},
+  {id:9,name:"Dairy Milk 90g",cat:"Chocolates",price:275,was:350,discount:21,rating:4.9,reviews:6213,emoji:"🍫",desc:"Cadbury Dairy Milk — the original smooth milk chocolate. A true classic.",badge:"Popular",popular:true},
+  {id:10,name:"KitKat 4-Finger",cat:"Chocolates",price:180,was:220,discount:18,rating:4.7,reviews:4108,emoji:"🍫",desc:"Have a break, have a KitKat! Crispy wafers covered in Nestlé chocolate.",badge:null,popular:false},
+  {id:11,name:"Ferrero Rocher 16pc",cat:"Chocolates",price:1200,was:1500,discount:20,rating:4.9,reviews:1823,emoji:"🎁",desc:"Premium Italian hazelnut chocolate. Perfect for gifting.",badge:"Premium",popular:false},
+  {id:12,name:"Toblerone 100g",cat:"Chocolates",price:650,was:800,discount:19,rating:4.8,reviews:978,emoji:"⛰️",desc:"Swiss milk chocolate with honey and almond nougat. Iconic triangular bar.",badge:null,popular:false},
+  {id:13,name:"Oreo Original",cat:"Biscuits",price:120,was:150,discount:20,rating:4.8,reviews:7841,emoji:"⚫",desc:"Twist, lick, dunk. America's favourite cookie.",badge:"Popular",popular:true},
+  {id:14,name:"Peek Freans Rio",cat:"Biscuits",price:65,was:85,discount:24,rating:4.5,reviews:2103,emoji:"🍪",desc:"Creamy filled biscuits. Loved by generations across Pakistan.",badge:null,popular:false},
+  {id:15,name:"TUC Crackers",cat:"Biscuits",price:85,was:105,discount:19,rating:4.4,reviews:1452,emoji:"🟡",desc:"Light, crispy butter crackers. Great with cheese or dips.",badge:null,popular:false},
+  {id:16,name:"Digestive Biscuits",cat:"Biscuits",price:140,was:180,discount:22,rating:4.6,reviews:893,emoji:"🟤",desc:"Classic wheat biscuits. High fibre and subtly sweet.",badge:"New",popular:false},
+  {id:17,name:"Walls Cornetto",cat:"Ice Cream",price:95,was:120,discount:21,rating:4.8,reviews:4521,emoji:"🍦",desc:"Classic vanilla ice cream in a crispy cone with chocolate tip.",badge:"Hot",popular:true},
+  {id:18,name:"Omore Kulfi Bar",cat:"Ice Cream",price:50,was:65,discount:23,rating:4.7,reviews:3102,emoji:"🍡",desc:"Authentic desi kulfi on a stick. Rich and creamy.",badge:"Popular",popular:true},
+  {id:19,name:"Magnum Double",cat:"Ice Cream",price:250,was:310,discount:19,rating:4.9,reviews:2876,emoji:"🍫",desc:"Belgian chocolate coating over creamy vanilla ice cream. Pure indulgence.",badge:"Premium",popular:false},
+  {id:20,name:"Igloo Sundae Cup",cat:"Ice Cream",price:130,was:170,discount:24,rating:4.6,reviews:1423,emoji:"🍨",desc:"Layered ice cream with chocolate sauce and sprinkles. Kids love it!",badge:null,popular:false},
+  {id:21,name:"Nimko Mix 500g",cat:"Snacks",price:180,was:220,discount:18,rating:4.5,reviews:2134,emoji:"🍿",desc:"Spiced chickpea mix. Traditional Pakistani tea-time snack.",badge:null,popular:false},
+  {id:22,name:"Sooper Biscuits",cat:"Snacks",price:30,was:40,discount:25,rating:4.4,reviews:5671,emoji:"🌟",desc:"Light, sweet biscuits for your tea break. A Pakistani household staple.",badge:"Hot",popular:true},
+  {id:23,name:"Cocomo Snack",cat:"Snacks",price:25,was:35,discount:29,rating:4.3,reviews:3241,emoji:"🟠",desc:"Chocolate-coated biscuit snack. A childhood favourite.",badge:null,popular:false},
+  {id:24,name:"Sprite 1.5L",cat:"Drinks",price:115,was:145,discount:21,rating:4.6,reviews:2018,emoji:"💧",desc:"Crisp, clean lemon-lime taste. Zero caffeine, pure refreshment.",badge:null,popular:false},
+];
+
+const CATEGORIES=[
+  {name:"Drinks",emoji:"🥤",count:6},{name:"Chips",emoji:"🍟",count:5},{name:"Chocolates",emoji:"🍫",count:5},
+  {name:"Biscuits",emoji:"🍪",count:5},{name:"Ice Cream",emoji:"🍦",count:4},{name:"Snacks",emoji:"🍿",count:4}
+];
+
+const ORDERS=[
+  {id:"SM-2841",customer:"Ahmed Khan",items:3,total:"Rs. 840",payment:"COD",status:"completed"},
+  {id:"SM-2840",customer:"Sara Malik",items:1,total:"Rs. 275",payment:"JazzCash",status:"processing"},
+  {id:"SM-2839",customer:"Ali Hassan",items:5,total:"Rs. 1,250",payment:"EasyPaisa",status:"pending"},
+  {id:"SM-2838",customer:"Fatima Noor",items:2,total:"Rs. 520",payment:"Card",status:"completed"},
+  {id:"SM-2837",customer:"Usman Raza",items:4,total:"Rs. 980",payment:"COD",status:"completed"},
+];
+
+// ── STATE ──
+let cart = {};
+let wishlist = new Set();
+let recentlyViewed = [];
+let currentFilter = 'All';
+let currentProducts = [...PRODUCTS];
+let selectedDelivery = 'delivery';
+let selectedPayment = 'cod';
+let quickviewProduct = null;
+let slideIndex = 0;
+let countdownInterval;
+
+// ── INIT ──
+window.addEventListener('DOMContentLoaded',()=>{
+  renderCategories();
+  renderProducts('products-grid', PRODUCTS.slice(0,8));
+  renderProducts('popular-grid', PRODUCTS.filter(p=>p.popular).slice(0,8));
+  renderOffers();
+  renderFilterChips();
+  renderAdminProducts();
+  renderAdminOrders();
+  renderAdminCategories();
+  initSlider();
+  startCountdown();
+  initReveal();
+  updateCartUI();
+  navScroll();
+});
+
+function navScroll(){
+  window.addEventListener('scroll',()=>{
+    document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY>20);
+  },{passive:true});
+}
+
+// ── RENDER CATEGORIES ──
+function renderCategories(){
+  const g=document.getElementById('cats-grid');
+  g.innerHTML=CATEGORIES.map(c=>`
+    <a class="cat-card reveal" href="#" onclick="filterByCategory('${c.name}');return false">
+      <span class="cat-emoji">${c.emoji}</span>
+      <div class="cat-name">${c.name}</div>
+      <div class="cat-count">${c.count} items</div>
+    </a>`).join('');
+}
+
+// ── RENDER PRODUCTS ──
+function renderProducts(gridId, products){
+  const g=document.getElementById(gridId);
+  if(!products.length){g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-2)"><div style="font-size:3rem;margin-bottom:1rem">🔍</div><p>No products found</p></div>';return;}
+  g.innerHTML=products.map((p,i)=>{
+    const qty=cart[p.id]||0;
+    const inWish=wishlist.has(p.id);
+    return `
+    <div class="prod-card reveal reveal-delay-${i%4}" data-id="${p.id}">
+      <div class="prod-img">
+        <span class="prod-emoji">${p.emoji}</span>
+        ${p.badge?`<span class="prod-badge ${p.badge==='New'?'new':p.badge==='Popular'||p.badge==='Hot'?'popular':''}">${p.badge}</span>`:''}
+        <button class="prod-wishlist ${inWish?'active':''}" onclick="toggleWishlist(${p.id},this)" title="Add to Wishlist">${inWish?'❤️':'🤍'}</button>
+        <button class="prod-quickview" onclick="openQuickview(${p.id})">Quick View</button>
+      </div>
+      <div class="prod-body">
+        <div class="prod-title" title="${p.name}">${p.name}</div>
+        <div class="prod-meta">
+          <span class="stars">${'★'.repeat(Math.floor(p.rating))}${p.rating%1?'½':''}</span>
+          <span class="rating-count">(${p.reviews.toLocaleString()})</span>
+        </div>
+        <div class="prod-pricing">
+          <span class="prod-price">Rs. ${p.price}</span>
+          <span class="prod-was">Rs. ${p.was}</span>
+          <span class="prod-discount">-${p.discount}%</span>
+        </div>
+        ${qty>0?`
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="updateCart(${p.id},-1)">−</button>
+          <span class="qty-val">${qty}</span>
+          <button class="qty-btn" onclick="updateCart(${p.id},1)">+</button>
+        </div>`:`
+        <button class="prod-add" onclick="addToCart(${p.id},this)">🛒 Add to Cart</button>`}
+      </div>
+    </div>`}).join('');
+  initReveal();
+}
+
+// ── RENDER OFFERS ──
+function renderOffers(){
+  const offers=PRODUCTS.filter(p=>p.discount>=20).slice(0,4);
+  document.getElementById('offers-grid').innerHTML=offers.map(p=>`
+    <div class="offer-card">
+      <div class="offer-emoji">${p.emoji}</div>
+      <h4>${p.name}</h4>
+      <p>${p.desc.slice(0,55)}...</p>
+      <div><span class="offer-price">Rs. ${p.price}</span><span class="offer-was">Rs. ${p.was}</span></div>
+      <span class="offer-badge">Save ${p.discount}%</span>
+      <button style="margin-top:0.75rem;width:100%;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);color:#fff;border-radius:var(--radius-sm);padding:0.5rem;font-size:0.8rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.35)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'" onclick="addToCart(${p.id},this)">Add to Cart</button>
+    </div>`).join('');
+}
+
+// ── FILTER CHIPS ──
+function renderFilterChips(){
+  const cats=['All',...CATEGORIES.map(c=>c.name)];
+  document.getElementById('filter-chips').innerHTML=cats.map(c=>`
+    <button class="chip ${c==='All'?'active':''}" onclick="filterByCategory('${c}',this)">${c}</button>`).join('');
+}
+
+// ── FILTER PRODUCTS ──
+function filterByCategory(cat,chipEl){
+  currentFilter=cat;
+  document.querySelectorAll('.chip').forEach(c=>{
+    c.classList.toggle('active',c.textContent===cat);
+  });
+  document.querySelectorAll('.cat-card').forEach(c=>{
+    c.classList.toggle('active',c.querySelector('.cat-name')&&c.querySelector('.cat-name').textContent===cat);
+  });
+  const filtered=cat==='All'?PRODUCTS:PRODUCTS.filter(p=>p.cat===cat);
+  currentProducts=[...filtered];
+  renderProducts('products-grid',filtered.slice(0,8));
+  renderProducts('popular-grid',filtered.filter(p=>p.popular).slice(0,8));
+  document.getElementById('featured-section').scrollIntoView({behavior:'smooth'});
+}
+
+function filterProducts(query){
+  const q=query.toLowerCase().trim();
+  if(!q){currentProducts=[...PRODUCTS];renderProducts('products-grid',PRODUCTS.slice(0,8));return;}
+  const res=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q));
+  currentProducts=res;
+  renderProducts('products-grid',res);
+}
+
+function sortProducts(val){
+  let sorted=[...currentProducts];
+  if(val==='price-asc') sorted.sort((a,b)=>a.price-b.price);
+  else if(val==='price-desc') sorted.sort((a,b)=>b.price-a.price);
+  else if(val==='popular') sorted.sort((a,b)=>b.reviews-a.reviews);
+  else if(val==='discount') sorted.sort((a,b)=>b.discount-a.discount);
+  else if(val==='newest') sorted.reverse();
+  renderProducts('products-grid',sorted.slice(0,8));
+}
+
+// ── CART ──
+function addToCart(id,btn){
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  cart[id]=(cart[id]||0)+1;
+  updateCartUI();
+  addToRecent(id);
+  // Button feedback
+  if(btn&&btn.classList.contains('prod-add')){
+    btn.textContent='✓ Added!';btn.classList.add('added');
+    setTimeout(()=>{btn.textContent='🛒 Add to Cart';btn.classList.remove('added');},1200);
+  }
+  // Animate cart icon
+  const cc=document.getElementById('cart-count');
+  cc.classList.remove('bump');void cc.offsetWidth;cc.classList.add('bump');
+  showToast(`${p.emoji} ${p.name} added to cart!`,'success');
+  // Re-render to show qty controls
+  refreshAllGrids();
+}
+
+function updateCart(id,delta){
+  cart[id]=(cart[id]||0)+delta;
+  if(cart[id]<=0) delete cart[id];
+  updateCartUI();
+  refreshAllGrids();
+}
+
+function removeFromCart(id){
+  delete cart[id];
+  updateCartUI();
+  renderCart();
+  refreshAllGrids();
+}
+
+function refreshAllGrids(){
+  const filtered=currentFilter==='All'?PRODUCTS:PRODUCTS.filter(p=>p.cat===currentFilter);
+  renderProducts('products-grid',filtered.slice(0,8));
+  renderProducts('popular-grid',PRODUCTS.filter(p=>p.popular).slice(0,8));
+  renderCart();
+}
+
+function updateCartUI(){
+  const total=Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cart-count').textContent=total;
+  renderCart();
+}
+
+function renderCart(){
+  const container=document.getElementById('cart-items-container');
+  const keys=Object.keys(cart);
+  if(!keys.length){
+    container.innerHTML='<div class="cart-empty"><div class="empty-icon">🛒</div><p>Your cart is empty</p><p style="font-size:0.8rem;margin-top:0.5rem">Add some products to get started</p></div>';
+    document.getElementById('cart-summary').innerHTML='';
+    return;
+  }
+  container.innerHTML=keys.map(id=>{
+    const p=PRODUCTS.find(x=>x.id==id);
+    return `<div class="cart-item">
+      <div class="cart-item-img">${p.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.name}</div>
+        <div class="cart-item-price">Rs. ${p.price}</div>
+        <div class="cart-item-controls">
+          <button class="ci-btn" onclick="updateCart(${p.id},-1)">−</button>
+          <span class="ci-qty">${cart[id]}</span>
+          <button class="ci-btn" onclick="updateCart(${p.id},1)">+</button>
+          <button class="ci-remove" onclick="removeFromCart(${p.id})">✕ Remove</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const sub=keys.reduce((a,id)=>a+PRODUCTS.find(x=>x.id==id).price*cart[id],0);
+  const delivery=selectedDelivery==='pickup'?0:99;
+  const total=sub+delivery;
+  document.getElementById('cart-summary').innerHTML=`
+    <div class="summary-row"><span>Subtotal (${Object.values(cart).reduce((a,b)=>a+b,0)} items)</span><span>Rs. ${sub}</span></div>
+    <div class="summary-row"><span>Delivery Fee</span><span>${delivery===0?'<span style="color:var(--success)">Free</span>':'Rs. '+delivery}</span></div>
+    <div class="summary-row total"><span>Total</span><span>Rs. ${total}</span></div>`;
+}
+
+function toggleCart(){
+  const sidebar=document.getElementById('cart-sidebar');
+  const overlay=document.getElementById('cart-overlay');
+  const isOpen=sidebar.classList.contains('open');
+  sidebar.classList.toggle('open',!isOpen);
+  overlay.classList.toggle('open',!isOpen);
+  document.body.style.overflow=isOpen?'':'hidden';
+}
+
+function goToCheckout(){
+  if(!Object.keys(cart).length){showToast('Your cart is empty!','error');return;}
+  toggleCart();
+  showPage('checkout');
+  renderCheckoutSummary();
+}
+
+function renderCheckoutSummary(){
+  const list=document.getElementById('order-items-list');
+  const keys=Object.keys(cart);
+  list.innerHTML=keys.map(id=>{
+    const p=PRODUCTS.find(x=>x.id==id);
+    return `<div class="order-item">
+      <div class="order-item-img">${p.emoji}</div>
+      <div style="flex:1">
+        <div class="order-item-name">${p.name}</div>
+        <div class="order-item-qty">x${cart[id]}</div>
+      </div>
+      <div class="order-item-price">Rs. ${p.price*cart[id]}</div>
+    </div>`;
+  }).join('');
+  const sub=keys.reduce((a,id)=>a+PRODUCTS.find(x=>x.id==id).price*cart[id],0);
+  const delivery=selectedDelivery==='pickup'?0:99;
+  document.getElementById('checkout-summary-rows').innerHTML=`
+    <div class="summary-row"><span>Subtotal</span><span>Rs. ${sub}</span></div>
+    <div class="summary-row"><span>Delivery</span><span>${delivery===0?'Free':'Rs. '+delivery}</span></div>
+    <div class="summary-row total"><span>Total</span><span>Rs. ${sub+delivery}</span></div>`;
+}
+
+// ── WISHLIST ──
+function toggleWishlist(id,btn){
+  if(wishlist.has(id)){
+    wishlist.delete(id);
+    btn.textContent='🤍';btn.classList.remove('active');
+    showToast('Removed from wishlist','info');
+  } else {
+    wishlist.add(id);
+    btn.textContent='❤️';btn.classList.add('active');
+    const p=PRODUCTS.find(x=>x.id===id);
+    showToast(`${p.emoji} Added to wishlist!`,'success');
+  }
+}
+
+function renderWishlist(){
+  const g=document.getElementById('wishlist-grid');
+  const empty=document.getElementById('wishlist-empty');
+  const items=PRODUCTS.filter(p=>wishlist.has(p.id));
+  if(!items.length){g.style.display='none';empty.style.display='block';return;}
+  g.style.display='grid';empty.style.display='none';
+  renderProducts('wishlist-grid',items);
+}
+
+// ── RECENTLY VIEWED ──
+function addToRecent(id){
+  recentlyViewed=recentlyViewed.filter(x=>x!==id);
+  recentlyViewed.unshift(id);
+  recentlyViewed=recentlyViewed.slice(0,6);
+  const section=document.getElementById('recent-section');
+  section.style.display='block';
+  const g=document.getElementById('recent-grid');
+  g.innerHTML=recentlyViewed.map(rid=>{
+    const p=PRODUCTS.find(x=>x.id===rid);
+    return `<div style="min-width:160px;background:#fff;border-radius:var(--radius-md);border:1.5px solid var(--border);padding:1rem;cursor:pointer;transition:all 0.3s var(--spring);flex-shrink:0" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''" onclick="openQuickview(${p.id})">
+      <div style="font-size:2.5rem;text-align:center;margin-bottom:0.5rem">${p.emoji}</div>
+      <div style="font-size:0.75rem;font-weight:600;color:var(--text);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
+      <div style="font-size:0.8rem;font-weight:700;color:var(--primary);text-align:center;margin-top:0.25rem">Rs. ${p.price}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── QUICK VIEW ──
+function openQuickview(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  quickviewProduct=p;
+  document.getElementById('qv-title').textContent=p.name;
+  document.getElementById('qv-img').textContent=p.emoji;
+  document.getElementById('qv-name').textContent=p.name;
+  document.getElementById('qv-stars').textContent='★'.repeat(Math.floor(p.rating));
+  document.getElementById('qv-reviews').textContent=`(${p.reviews.toLocaleString()} reviews)`;
+  document.getElementById('qv-price').textContent=`Rs. ${p.price}`;
+  document.getElementById('qv-was').textContent=`Rs. ${p.was}`;
+  document.getElementById('qv-discount').textContent=`-${p.discount}%`;
+  document.getElementById('qv-desc').textContent=p.desc;
+  document.getElementById('qv-cat').textContent=p.cat;
+  document.getElementById('quickview-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+  addToRecent(id);
+}
+
+function addFromModal(){
+  if(!quickviewProduct) return;
+  addToCart(quickviewProduct.id,null);
+  document.getElementById('quickview-modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function closeModal(e){
+  if(e.target===e.currentTarget){
+    e.currentTarget.classList.remove('open');
+    document.body.style.overflow='';
+  }
+}
+
+
+// ── PAGES ──
+function showPage(page){
+  document.getElementById('main-content').classList.toggle('hidden',page!=='home');
+  document.getElementById('checkout-page').classList.toggle('visible',page==='checkout');
+  document.getElementById('order-confirm').classList.toggle('visible',page==='confirm');
+  document.getElementById('wishlist-page').classList.toggle('visible',page==='wishlist');
+  document.getElementById('admin-panel').classList.toggle('visible',page==='admin');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='wishlist') renderWishlist();
+  if(page==='admin') document.getElementById('admin-products-count').textContent=PRODUCTS.length;
+}
+
+// ── CHECKOUT ──
+function selectDelivery(type){
+  selectedDelivery=type;
+  document.getElementById('dopt-delivery').classList.toggle('selected',type==='delivery');
+  document.getElementById('dopt-pickup').classList.toggle('selected',type==='pickup');
+  document.getElementById('address-form').style.opacity=type==='delivery'?'1':'0.6';
+  renderCheckoutSummary();
+}
+
+function selectPayment(type){
+  selectedPayment=type;
+  ['cod','stripe','jazz','easy'].forEach(t=>{
+    document.getElementById('pay-'+t).classList.toggle('selected',t===type);
+  });
+  document.getElementById('card-fields').style.display=type==='stripe'?'block':'none';
+  document.getElementById('mobile-field').style.display=(type==='jazz'||type==='easy')?'block':'none';
+}
+
+function placeOrder(){
+  if(!Object.keys(cart).length){showToast('Cart is empty!','error');return;}
+  const num='SM-'+Math.floor(2000+Math.random()*8000);
+  document.getElementById('order-num-display').textContent='Order #'+num;
+  cart={};
+  updateCartUI();
+  showPage('confirm');
+  showToast('🎉 Order placed successfully!','success');
+}
+
+// ── SLIDER ──
+function initSlider(){
+  const slides=document.querySelectorAll('.slide');
+  const dots=document.getElementById('hero-dots');
+  dots.innerHTML=slides.length?Array.from({length:slides.length},(_,i)=>`<button class="dot ${i===0?'active':''}" onclick="goSlide(${i})"></button>`).join(''):'';
+  setInterval(()=>goSlide((slideIndex+1)%slides.length),4000);
+}
+
+function goSlide(n){
+  document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('active',i===n));
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===n));
+  slideIndex=n;
+}
+
+// ── COUNTDOWN ──
+function startCountdown(){
+  let end=Date.now()+7*60*60*1000;
+  countdownInterval=setInterval(()=>{
+    let rem=Math.max(0,end-Date.now());
+    let h=Math.floor(rem/3600000);
+    let m=Math.floor((rem%3600000)/60000);
+    let s=Math.floor((rem%60000)/1000);
+    const el=document.getElementById('countdown-display');
+    if(el) el.innerHTML=`
+      <span class="countdown"><span class="countdown-box"><span class="countdown-num">${String(h).padStart(2,'0')}</span><span class="countdown-label">HRS</span></span>
+      <span class="countdown-sep">:</span>
+      <span class="countdown-box"><span class="countdown-num">${String(m).padStart(2,'0')}</span><span class="countdown-label">MIN</span></span>
+      <span class="countdown-sep">:</span>
+      <span class="countdown-box"><span class="countdown-num">${String(s).padStart(2,'0')}</span><span class="countdown-label">SEC</span></span></span>`;
+  },1000);
+}
+
+// ── TOAST ──
+function showToast(msg,type='info'){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;
+  const icons={success:'✅',error:'❌',info:'ℹ️'};
+  t.innerHTML=`<span class="toast-icon">${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),400);},3000);
+}
+
+// ── MOBILE MENU ──
+function toggleMobileMenu(){
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// ── REVEAL ──
+function initReveal(){
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  }),{threshold:0.08});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>io.observe(el));
+}
+
+// ── ADMIN ──
+function renderAdminProducts(){
+  document.getElementById('admin-products-body').innerHTML=PRODUCTS.slice(0,10).map(p=>`
+    <tr>
+      <td><span style="font-size:1.25rem;margin-right:0.5rem">${p.emoji}</span>${p.name}</td>
+      <td>${p.cat}</td>
+      <td style="font-weight:600;color:var(--primary)">Rs. ${p.price}</td>
+      <td>${Math.floor(20+Math.random()*80)}</td>
+      <td><span class="status-badge completed">Active</span></td>
+      <td><div class="admin-actions">
+        <button class="admin-action-btn" onclick="showToast('Edit feature coming soon','info')">Edit</button>
+        <button class="admin-action-btn del" onclick="showToast('Delete feature coming soon','error')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function renderAdminOrders(){
+  document.getElementById('admin-orders-body').innerHTML=ORDERS.map(o=>`
+    <tr>
+      <td style="font-weight:600;color:var(--primary)">${o.id}</td>
+      <td>${o.customer}</td>
+      <td>${o.items} items</td>
+      <td style="font-weight:600">${o.total}</td>
+      <td>${o.payment}</td>
+      <td><span class="status-badge ${o.status}">${o.status.charAt(0).toUpperCase()+o.status.slice(1)}</span></td>
+    </tr>`).join('');
+}
+
+function renderAdminCategories(){
+  document.getElementById('admin-categories-body').innerHTML=CATEGORIES.map(c=>`
+    <tr>
+      <td><span style="font-size:1.25rem;margin-right:0.5rem">${c.emoji}</span>${c.name}</td>
+      <td>${c.count} products</td>
+      <td><span class="status-badge completed">Active</span></td>
+      <td><div class="admin-actions">
+        <button class="admin-action-btn" onclick="showToast('Edit category','info')">Edit</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function switchAdminTab(btn,tab){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('admin-products-tab').style.display=tab==='products'?'block':'none';
+  document.getElementById('admin-orders-tab').style.display=tab==='orders'?'block':'none';
+  document.getElementById('admin-categories-tab').style.display=tab==='categories'?'block':'none';
+}
+
+function addAdminProduct(){
+  showToast('Add product form coming soon!','info');
+}
+</script>
+</body>
+</html>
